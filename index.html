@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Incident Framework – Manager Overview</title>
+
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#e2e8f0;
+      --primary:#1d4ed8;
+      --accent:#0ea5e9;
+      --ok:#16a34a;
+      --warn:#f59e0b;
+      --crit:#dc2626;
+      --radius:14px;
+      --shadow:0 10px 25px rgba(15,23,42,.08);
+      --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+
+    header{
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:800;
+    }
+
+    nav a{
+      margin-left:8px;
+      padding:8px 12px;
+      font-size:13px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#fff;
+      text-decoration:none;
+      color:var(--text);
+    }
+
+    main{padding:30px 20px 80px}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+      margin-bottom:20px;
+    }
+
+    h1{margin:0;font-size:20px}
+    h2{margin:0 0 10px;font-size:18px}
+    h3{margin:0 0 6px;font-size:15px}
+
+    .muted{color:var(--muted);font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:4px 10px;
+      font-size:12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#f8fafc;
+      margin-right:6px;
+    }
+
+    .critical{background:#fee2e2;border-color:#fecaca;color:#7f1d1d}
+    .warning{background:#fffbeb;border-color:#fde68a;color:#92400e}
+    .success{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}
+
+    .decision{
+      border-left:4px solid var(--primary);
+      background:#f0f9ff;
+      padding:14px;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    details{
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+      margin-bottom:10px;
+      overflow:hidden;
+    }
+
+    summary{
+      cursor:pointer;
+      padding:14px;
+      font-weight:700;
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    summary::-webkit-details-marker{display:none}
+
+    .content{
+      padding:0 14px 14px;
+      color:var(--muted);
+    }
+
+    ul{padding-left:18px}
+
+    footer{
+      margin-top:40px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo">IF</div>
+      <div>
+        <h1>Incident Framework</h1>
+        <div class="muted">Manager Overview – End‑to‑End Process</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#escalation">Escalation</a>
+      <a href="#roles">Roles</a>
+      <a href="#process">A–Z Process</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="card">
+    <h2>What is this framework?</h2>
+    <p class="muted">
+      This Incident Framework explains <strong>how incidents are identified, created, escalated,
+      and followed up</strong>. It is designed for managers who need a clear and fast understanding
+      of what happens, who is responsible, and when escalation is required.
+    </p>
+
+    <div class="grid">
+      <div class="decision">
+        <strong>Default rule</strong><br/>
+        All incidents created in ServiceNow are set to
+        <span class="badge warning">Priority 3</span> by default.
+      </div>
+      <div class="decision">
+        <strong>Critical rule</strong><br/>
+        <span class="badge critical">All critical incidents must be escalated</span>
+        via Command Bridge.
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALATION -->
+  <section id="escalation" class="grid">
+    <div class="card">
+      <h2>When do we escalate?</h2>
+      <ul>
+        <li>Service disruption affecting many customers or merchants</li>
+        <li>System or platform downtime</li>
+        <li>Risk of SLA breach or production impact</li>
+        <li>Customer Service is unreachable (e.g. phone lines down)</li>
+      </ul>
+      <div class="decision">
+        If the situation is urgent → <strong>call Command Bridge immediately</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to contact Command Bridge</h2>
+      <p><strong>Urgent matters:</strong><br/>
+        📞 +45 7211 2020
+      </p>
+      <p><strong>Non‑urgent matters:</strong><br/>
+        ✉️ itbs@nets.eu
+      </p>
+      <div class="muted">
+        Command Bridge is the Single Point of Contact for all Nets service incidents.
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles" class="card">
+    <h2>Roles & Responsibilities</h2>
+
+    <details open>
+      <summary>1st Level – Frontline <span class="badge">Scenario 1</span></summary>
+      <div class="content">
+        <ul>
+          <li>Detects abnormal patterns and recurring customer issues</li>
+          <li>Collects examples and initial data</li>
+          <li>Handles small or single‑merchant incidents</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>2nd Level – Floorcoach Team <span class="badge warning">Scenario 2</span></summary>
+      <div class="content">
+        <ul>
+          <li>Handles severe incidents affecting multiple users or countries</li>
+          <li>Coordinates information across regions</li>
+          <li>Contacts Command Bridge for escalation</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>3rd Level – Engagement / OPS / Vendors</summary>
+      <div class="content">
+        <ul>
+          <li>Ensures follow‑up after incident creation</li>
+          <li>Participates in taskforces and resolution work</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="card">
+    <h2>Incident Process (A–Z)</h2>
+
+    <details open>
+      <summary>A – Detection</summary>
+      <div class="content">
+        Incidents are identified through call spikes, repeated issues,
+        agent feedback, or abnormal trends.
+      </div>
+    </details>
+
+    <details>
+      <summary>B – Scenario Assessment</summary>
+      <div class="content">
+        Determine whether the issue is Scenario 1 (limited impact)
+        or Scenario 2 (severe / widespread impact).
+      </div>
+    </details>
+
+    <details>
+      <summary>C – Check Existing Incident</summary>
+      <div class="content">
+        Contact Command Bridge to confirm whether an incident already exists.
+      </div>
+    </details>
+
+    <details>
+      <summary>D – Create Incident</summary>
+      <div class="content">
+        Create the incident in ServiceNow with clear description,
+        examples, and business impact.
+      </div>
+    </details>
+
+    <details>
+      <summary>E – Escalate if Required</summary>
+      <div class="content">
+        If urgent or critical, call Command Bridge to raise priority
+        and ensure immediate action.
+      </div>
+    </details>
+
+    <details>
+      <summary>F – Communication & Follow‑up</summary>
+      <div class="content">
+        Share updates, confirm awareness at 3rd level,
+        and support taskforce work if initiated.
+      </div>
+    </details>
+
+    <details>
+      <summary>Z – Closure & Learning</summary>
+      <div class="content">
+        Ensure closure communication and capture learnings
+        for continuous improvement.
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div>Internal – Incident Framework</div>
+    <div>Owner: Internet Framework Group (Lymae)</div>
+  </footer>
+
+</main>
+
+</body>
+</html>
